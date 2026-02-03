@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ek Honest Baat</title>
+  <style>
+    body {
+      background:#f3f3f3;
+      font-family: Arial, sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      margin:0;
+    }
+
+    .card {
+      background:white;
+      padding:30px;
+      width:340px;
+      border-radius:14px;
+      box-shadow:0 8px 22px rgba(0,0,0,0.15);
+      text-align:center;
+    }
+
+    .part {
+      opacity:0;
+      transform:translateY(15px);
+      transition:all 0.6s ease;
+      display:none;
+    }
+
+    .part.show {
+      display:block;
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    h1 {
+      color:#222;
+      margin-bottom:12px;
+    }
+
+    p {
+      color:#555;
+      font-size:15px;
+      line-height:1.6;
+    }
+
+    button {
+      margin-top:20px;
+      padding:8px 18px;
+      border:none;
+      border-radius:18px;
+      background:#444;
+      color:white;
+      font-size:14px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="part show" id="p1">
+    <h1>Honestly bol raha hoon.</h1>
+    <p>
+      Mujhe thoda confusion hai,<br>
+      kyunki mujhe samajh nahi aa raha
+      maine exactly kya miss kiya.
+    </p>
+  </div>
+
+  <div class="part" id="p2">
+    <p>
+      Par agar <b>aapko</b> laga
+      ki efforts ek-tarfa ho rahe the,
+      toh us feeling ko ignore karna
+      galat hoga.
+    </p>
+  </div>
+
+  <div class="part" id="p3">
+    <p>
+      Main justify ya argue nahi karna chahta.<br>
+      Bas genuinely sunna chahta hoon —
+      calmly.
+    </p>
+  </div>
+
+  <div class="part" id="p4">
+    <p>
+      Jab <b>aap</b> comfortable ho.<br>
+      No pressure. No forcing.
+    </p>
+  </div>
+
+  <button onclick="nextPart()">Next</button>
+</div>
+
+<script>
+  let current = 1;
+  function nextPart() {
+    current++;
+    const part = document.getElementById("p" + current);
+    if (part) {
+      part.classList.add("show");
+    }
+  }
+</script>
+
+</body>
+</html>
